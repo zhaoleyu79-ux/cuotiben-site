@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>错题本 · 数学 · 45 题</title>
+<style>
+  :root{
+    --bg:#fffaf2; --card:#ffffff; --ink:#2b2b33; --muted:#8a8178;
+    --border:#efe4d3; --orange:#f5820b; --orange-soft:#fff1e0;
+    --blue:#2d9cdb; --blue-soft:#e8f5fd; --green:#27ae60; --green-soft:#e9f9f0;
+    --yellow:#f2c94c; --yellow-soft:#fdf3d0; --red:#d9534f; --red-soft:#fdecec;
+    --shadow:0 6px 24px rgba(0,0,0,.07); --shadow-lg:0 18px 48px rgba(80,50,10,.12);
+    --radius:18px;
+    --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+    --math:"Times New Roman",Times,"Songti SC",serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;}
+  .topbar{position:sticky;top:0;z-index:50;height:56px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;background:rgba(255,250,242,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.02em;}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--orange);box-shadow:0 0 0 4px var(--orange-soft);}
+  .topmeta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;}
+  .pill{background:#fff;border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-weight:700;color:#6b6257;}
+  .pill.on{background:var(--orange-soft);border-color:#f3d7b8;color:#b65c00;}
+
+  .layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 56px);}
+  .side{border-right:1px solid var(--border);padding:18px 14px 24px;background:rgba(255,255,255,.5);}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:9px 12px;font-size:13px;color:var(--muted);margin-bottom:10px;}
+  .search input{border:none;outline:none;background:transparent;font-family:inherit;font-size:13px;width:100%;color:var(--ink);}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .chip{border:1px solid var(--border);background:#fff;color:#746a5e;border-radius:12px;padding:5px 11px;
+    font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .chip.on{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .selrow{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .selrow select{flex:1;appearance:none;background:#fff;border:1px solid var(--border);border-radius:10px;
+    padding:7px 10px;font-family:inherit;font-size:12.5px;color:#5f574d;outline:none;}
+  .selrow .cnt{font-size:11.5px;color:var(--muted);white-space:nowrap;}
+  .qlist{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 240px);overflow-y:auto;padding-right:2px;}
+  .qcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 11px;cursor:pointer;
+    transition:border-color .15s,box-shadow .15s,transform .15s;display:flex;gap:10px;align-items:flex-start;}
+  .qcard:hover{border-color:#f0c89a;box-shadow:var(--shadow);transform:translateY(-1px);}
+  .qcard.on{border-color:var(--orange);background:var(--orange-soft);box-shadow:0 6px 18px rgba(245,130,11,.12);}
+  .qcard .no{flex:none;width:46px;height:34px;border-radius:10px;background:#fff;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;color:#b65c00;
+    letter-spacing:-.5px;}
+  .qcard .t{font-size:13px;font-weight:800;line-height:1.35;}
+  .qcard .s{font-size:11.2px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .sidefoot{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--border);padding-top:12px;}
+
+  .main{padding:22px 26px 40px;min-width:0;}
+  .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .dhead h1{font-size:20px;margin:0;font-weight:800;}
+  .dhead .sub{font-size:12.5px;color:var(--muted);margin-top:4px;}
+  .status{background:var(--yellow-soft);border:1px solid #f1e0a8;color:#8a6100;border-radius:20px;
+    padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap;}
+  .status.ok{background:var(--green-soft);border-color:#c9ecd8;color:#1d7a45;}
+
+  .toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .switch{display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:12px;padding:3px;}
+  .switch button{border:none;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:#746a5e;
+    padding:6px 14px;border-radius:9px;cursor:pointer;}
+  .switch button.on{background:var(--orange);color:#fff;}
+  .tool-btn{border:1px solid var(--border);background:#fff;border-radius:11px;padding:7px 12px;
+    font-family:inherit;font-size:12px;font-weight:700;color:#5f574d;cursor:pointer;}
+  .tool-btn:hover{border-color:#f0c89a;}
+  .navright{margin-left:auto;display:flex;gap:6px;}
+
+  .paper{background:#fff;border:1px solid #e7dccb;border-radius:14px;padding:28px 32px;box-shadow:var(--shadow);
+    font-family:var(--serif);font-size:18px;line-height:2.05;color:#1b1b1b;}
+  .paper p{margin:0 0 10px;}
+  .paper .lead{text-indent:0;}
+  .paper .subq{margin-left:2.2em;}
+  .blank{display:inline-block;min-width:118px;border-bottom:1.5px solid #1b1b1b;margin:0 6px;transform:translateY(-5px);}
+  .m{font-family:var(--math);font-style:italic;font-size:19px;}
+  .mn{font-family:var(--math);font-style:normal;font-size:19px;}
+  sup{font-size:.68em;line-height:0;}
+  sub{font-size:.68em;line-height:0;}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:8px;}
+  .opts .opt{font-family:var(--serif);font-size:17.5px;}
+  .concl{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:6px;}
+  .concl.onecol{grid-template-columns:1fr;}
+  .concl div{font-family:var(--serif);font-size:17.5px;line-height:1.9;}
+
+  .fn{display:inline-flex;align-items:center;vertical-align:middle;margin-left:8px;}
+  .fn .lhs{font-family:var(--math);font-size:21px;margin-right:2px;white-space:nowrap;}
+  .brace{font-family:var(--math);font-size:88px;line-height:.78;font-weight:300;
+    transform:scaleX(.6);transform-origin:center;margin:0 3px 0 0;}
+  .cases{display:grid;grid-template-columns:max-content max-content;column-gap:24px;row-gap:3px;align-items:center;
+    font-family:var(--math);font-size:19px;}
+  .cases .e,.cases .c{white-space:nowrap;}
+
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;
+    font-size:.92em;margin:0 3px;font-family:var(--math);}
+  .frac .num{border-bottom:1.2px solid currentColor;padding:0 4px;}
+  .frac .den{padding:0 4px;}
+  .sqrt{font-family:var(--math);}
+  .sqrt .rad{border-top:1.2px solid currentColor;padding:0 2px;}
+  .eqblock{font-family:var(--serif);margin:8px 0 8px 2.4em;line-height:2;font-size:18px;}
+
+  .fig{margin:14px 0;text-align:center;}
+  .fig img{max-width:100%;border:1px solid #e7dccb;border-radius:8px;}
+  .fig.small img{max-width:68%;}
+  .fig.cleanfig img{max-width:440px;border:none;background:#fff;}
+  .figrow{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0;}
+  .figrow .fig{margin:0;}
+  .figrow .fig.photo img{max-width:250px;border:1px solid #e7dccb;border-radius:8px;}
+  .figrow .fig.svg img{max-width:360px;border:none;}
+
+  .tblrow{display:flex;align-items:center;gap:18px;margin:12px 0 12px 2.4em;}
+  .arrow{font-size:24px;color:#555;}
+  .tbl{border-collapse:collapse;font-family:var(--math);font-size:18px;}
+  .tbl td{border:1px solid #333;width:42px;height:38px;text-align:center;vertical-align:middle;}
+  .tbl.three td{width:40px;height:36px;}
+  .inline-tbl{display:inline-block;vertical-align:middle;margin:0 8px;}
+  .inline-tbl .tbl td{width:30px;height:26px;font-size:15px;}
+
+  .imgwrap{background:#fff;border:1px solid #e7dccb;border-radius:14px;padding:12px;box-shadow:var(--shadow);}
+  .imgwrap img{width:100%;height:auto;display:block;border-radius:8px;}
+  .imgcap{font-size:12px;color:var(--muted);margin-top:8px;}
+
+  .metagrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+  .meta{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;}
+  .meta .k{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:3px;}
+  .meta .v{font-size:12.8px;font-weight:700;line-height:1.5;word-break:break-all;}
+  .answer{margin-top:16px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+  .answer h3{margin:0 0 8px;font-size:13px;color:var(--muted);letter-spacing:.04em;}
+  .answer .todo{display:flex;align-items:center;gap:8px;color:#8a6100;background:var(--yellow-soft);
+    border:1px dashed #e8cf8a;border-radius:10px;padding:10px 12px;font-size:12.8px;}
+
+  .ansbox{border:1px solid #f3d7b8;border-radius:12px;overflow:hidden;}
+  .ansbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:11px 14px;background:var(--orange-soft);color:#b65c00;font-size:13px;font-weight:800;}
+  .ansbox>summary::-webkit-details-marker{display:none;}
+  .ansbox>summary .arrow{display:inline-block;transition:transform .2s;margin-right:6px;}
+  .ansbox[open]>summary .arrow{transform:rotate(90deg);}
+  .ansbox>summary .hint{font-weight:600;color:#8a8178;font-size:11.5px;}
+  .ansbody{border-top:1px solid #f3d7b8;padding:14px 16px;font-size:13.6px;line-height:1.9;}
+  .ansbody .akey{background:var(--green-soft);border:1px solid #c9ecd8;color:#1d7a45;border-radius:10px;
+    padding:9px 12px;font-weight:700;margin-bottom:10px;}
+  .ansbody .step{margin:7px 0;}
+  .ansbody .note{background:var(--yellow-soft);border:1px dashed #e8cf8a;border-radius:10px;
+    padding:8px 11px;color:#8a6100;font-size:12.5px;margin-top:10px;}
+  .ansbody .frac{font-size:.95em;}
+  .footnote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8;}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr;}
+    .side{border-right:none;border-bottom:1px solid var(--border);}
+    .qlist{flex-direction:row;overflow-x:auto;max-height:none;}
+    .qcard{min-width:220px;}
+    .metagrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .paper{padding:22px 18px;font-size:17px;}
+    .opts,.concl{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>错题本</div>
+  <div class="topmeta">
+    <span class="pill on">数学</span><span class="pill">高一上 · 衔接班</span>
+    <span class="pill" id="totalPill">45 题</span>
+    <span class="pill">图 1–17</span>
+    <span class="pill">定位码 选01 · 填01 · 答01</span>
+    <span class="pill">答案已补 · 解析折叠</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="search">🔎 <input id="search" placeholder="搜索题号 / 知识点"></div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-type="all">全部</button>
+      <button class="chip" data-type="选择题">选择</button>
+      <button class="chip" data-type="填空题">填空</button>
+      <button class="chip" data-type="解答题">解答</button>
+    </div>
+    <div class="selrow">
+      <select id="groupSel"></select>
+      <span class="cnt" id="listCnt"></span>
+    </div>
+    <div class="qlist" id="qlist"></div>
+    <div class="sidefoot">
+      来源：5页卷、统练一、小练习 19/21/23/25、几何练习、周中作业10。<br>
+      题面按原卷版式还原；图从原图裁切。<br>
+      答案按对应教材进度给出，解析默认折叠。
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="dhead">
+      <div>
+        <h1 id="dTitle"></h1>
+        <div class="sub" id="dSub"></div>
+      </div>
+      <div class="status" id="dStatus">草稿 · 待确认</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="switch">
+        <button id="btnClean" class="on">干净题</button>
+        <button id="btnRaw">原图</button>
+      </div>
+      <div class="navright">
+        <button class="tool-btn" id="btnPrev">← 上一题</button>
+        <button class="tool-btn" id="btnNext">下一题 →</button>
+      </div>
+    </div>
+
+    <div id="panel"></div>
+
+    <div class="metagrid" id="metaGrid"></div>
+
+    <div class="answer">
+      <h3>答案 / 解析</h3>
+      <details class="ansbox" id="ansBox">
+        <summary><span><span class="arrow">▶</span>点击展开答案与解析</span><span class="hint" id="ansHint"></span></summary>
+        <div class="ansbody" id="ansBody"></div>
+      </details>
+    </div>
+
+    <div class="footnote" id="footnote"></div>
+  </main>
+</div>
+
+<script src="questions-data-1.js"></script>
+<script src="questions-data-2.js"></script>
+<script src="answers-data.js"></script>
+<script>
+const Q = window.QUESTIONS || [];
+const ANSWERS = window.ANSWERS || {};
+Q.forEach(q=>{
+  const a = ANSWERS[q.id];
+  if(a){ q.grade=a.grade; q.book=a.book; q.answerHTML=a.answerHTML; }
+});
+
+// 定位码：选01 / 填01 / 答01（按当前题目顺序生成；新增题追加编号，不重排）
+const CODE_PREFIX = { "选择题":"选", "填空题":"填", "解答题":"答" };
+const codeCount = {};
+Q.forEach(x=>{
+  codeCount[x.type] = (codeCount[x.type]||0) + 1;
+  x.code = CODE_PREFIX[x.type] + String(codeCount[x.type]).padStart(2,"0");
+});
+function normCode(s){
+  return String(s||"")
+    .replace(/选择/g,"选").replace(/填空/g,"填").replace(/解答/g,"答")
+    .replace(/[\s\-_]/g,"")
+    .replace(/^([选填答])0+/,"$1")
+    .toLowerCase();
+}
+
+const state = { idx:0, view:"clean", type:"all", group:"all", q:"" };
+const $ = id => document.getElementById(id);
+
+function listArr(){
+  return Q.filter(x=>{
+    const okType = state.type==="all" || x.type===state.type;
+    const okGroup = state.group==="all" || x.group===state.group;
+    const okQ = !state.q ||
+      (x.no + x.kp + x.unit + x.group).includes(state.q) ||
+      normCode(x.code).includes(normCode(state.q));
+    return okType && okGroup && okQ;
+  });
+}
+
+function renderGroups(){
+  const groups = [...new Set(Q.map(x=>x.group))];
+  const sel = $("groupSel");
+  sel.innerHTML = `<option value="all">全部来源（${Q.length}）</option>` +
+    groups.map(g=>`<option value="${g}">${g}（${Q.filter(x=>x.group===g).length}）</option>`).join("");
+  sel.value = state.group;
+  sel.onchange = e=>{ state.group=e.target.value; renderList(); };
+}
+
+function renderList(){
+  const list = $("qlist");
+  const arr = listArr();
+  $("listCnt").textContent = `${arr.length} 题`;
+  list.innerHTML = "";
+  arr.forEach(x=>{
+    const i = Q.indexOf(x);
+    const el = document.createElement("div");
+    el.className = "qcard" + (i===state.idx ? " on":"");
+    el.innerHTML = `<div class="no">${x.code}</div>
+      <div><div class="t">第 ${x.no} 题 · ${x.type}</div>
+      <div class="s">${x.group} ｜ ${x.kp}</div></div>`;
+    el.onclick = ()=>{ state.idx=i; renderList(); renderDetail(); };
+    list.appendChild(el);
+  });
+}
+
+function renderDetail(){
+  const q = Q[state.idx];
+  $("dTitle").textContent = `${q.code} · 第 ${q.no} 题 · ${q.type}`;
+  $("dSub").textContent = `${q.unit} ｜ ${q.score} ｜ ${q.kp}`;
+  $("btnClean").classList.toggle("on", state.view==="clean");
+  $("btnRaw").classList.toggle("on", state.view==="raw");
+
+  if(state.view==="clean"){
+    $("panel").innerHTML = `<div class="paper">${q.stem}
+      <div style="margin-top:14px;font-family:var(--font);font-size:12px;color:#8a8178;">${q.note||""}</div>
+    </div>`;
+  }else{
+    const cap = q.raw.includes("原图裁切") ? "原图裁切 · 保留笔迹与批改痕迹，用于核对题意。"
+                                           : "原图 · 整页 · 保留笔迹与批改痕迹，用于核对题意。";
+    $("panel").innerHTML = `<div class="imgwrap">
+      <img src="${q.raw}" alt="第${q.no}题原图">
+      <div class="imgcap">${cap}</div>
+    </div>`;
+  }
+
+  $("metaGrid").innerHTML = [
+    ["定位码", q.code], ["题型", q.type], ["分值", q.score], ["难度", q.diff],
+    ["年级", q.grade || "高一上"], ["教材", q.book || "人教A版"], ["知识点", q.kp], ["来源", q.unit]
+  ].map(([k,v])=>`<div class="meta"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  $("ansBody").innerHTML = q.answerHTML ||
+    `<div class="todo">⏳ 待补：本题暂无答案来源，按设计不编造；确认后补入。</div>`;
+  $("ansHint").textContent = q.grade ? `${q.grade} 解法 · 默认收起` : "默认收起";
+  if(window.__lastQid !== q.id){
+    $("ansBox").open = false;
+    window.__lastQid = q.id;
+  }
+
+  $("footnote").textContent = "题面按原卷版式还原；内容未改。原图永久保留，练习时默认看干净题。答案/解析默认折叠，点击展开。";
+}
+
+$("btnClean").onclick = ()=>{ state.view="clean"; renderDetail(); };
+$("btnRaw").onclick = ()=>{ state.view="raw"; renderDetail(); };
+$("btnPrev").onclick = ()=>{ step(-1); };
+$("btnNext").onclick = ()=>{ step(1); };
+$("search").oninput = e=>{ state.q = e.target.value.trim(); renderList(); };
+document.querySelectorAll(".chip").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    state.type = b.dataset.type; renderList();
+  };
+});
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName==="INPUT" || e.target.tagName==="SELECT") return;
+  if(e.key==="ArrowLeft") step(-1);
+  if(e.key==="ArrowRight") step(1);
+});
+
+function step(d){
+  const arr = listArr();
+  if(!arr.length) return;
+  let pos = arr.indexOf(Q[state.idx]);
+  if(pos < 0) pos = 0;
+  const next = arr[(pos + d + arr.length) % arr.length];
+  state.idx = Q.indexOf(next);
+  renderList(); renderDetail();
+}
+
+// 直达：?id=P0-M-... 或 ?q=题号&group=来源
+const params = new URLSearchParams(location.search);
+if(params.get("view")==="raw") state.view = "raw";
+if(params.get("group")) state.group = params.get("group");
+if(params.get("type")) state.type = params.get("type");
+const qid = params.get("id");
+const qno = params.get("q");
+let di = -1;
+if(qid) di = Q.findIndex(x=>x.id===qid);
+if(di<0 && qno) di = Q.findIndex(x=>x.no===qno && (state.group==="all" || x.group===state.group));
+if(di>=0) state.idx = di;
+
+$("totalPill").textContent = `${Q.length} 题`;
+renderGroups();
+renderList();
+renderDetail();
+</script>
+</body>
+</html>

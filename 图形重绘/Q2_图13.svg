@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" fill="#fff"/>
+  <g stroke="#1b1b1b" stroke-width="1.5" fill="none">
+    <!-- 三条平行线 -->
+    <line x1="30" y1="80" x2="440" y2="80"/>
+    <line x1="30" y1="180" x2="440" y2="180"/>
+    <line x1="30" y1="290" x2="440" y2="290"/>
+    <!-- 直线 A-D-F 与 B-C-E，交点在 l1 与 l2 之间 -->
+    <line x1="177" y1="40" x2="372" y2="320"/>
+    <line x1="303" y1="40" x2="108" y2="320"/>
+  </g>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="16" font-style="italic" fill="#1b1b1b">
+    <text x="188" y="72">A</text>
+    <text x="278" y="72">B</text>
+    <text x="188" y="172">C</text>
+    <text x="278" y="172">D</text>
+    <text x="112" y="282">E</text>
+    <text x="358" y="282">F</text>
+    <text x="445" y="76">l<tspan font-size="11" dy="2">1</tspan></text>
+    <text x="445" y="176">l<tspan font-size="11" dy="2">2</tspan></text>
+    <text x="445" y="286">l<tspan font-size="11" dy="2">3</tspan></text>
+  </g>
+</svg>

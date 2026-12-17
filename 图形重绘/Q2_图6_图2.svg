@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+  <rect width="420" height="420" fill="#fff"/>
+  <g stroke="#1b1b1b" stroke-width="1.7" fill="none">
+    <!-- 正方形 ABCD：A(110,210) B(110,300) C(200,300) D(200,210) -->
+    <rect x="110" y="210" width="90" height="90"/>
+    <!-- E 在 BC 延长线上：E(290,300)；AE -->
+    <line x1="110" y1="210" x2="290" y2="300"/>
+    <!-- AF：A 到 F(46,19) -->
+    <line x1="110" y1="210" x2="46" y2="19"/>
+    <!-- FG 垂直 BC -->
+    <line x1="46" y1="19" x2="46" y2="300"/>
+    <!-- AG -->
+    <line x1="110" y1="210" x2="46" y2="300"/>
+  </g>
+  <!-- 直角标记 G（GF 向上，GB 向右） -->
+  <path d="M46,288 L58,288 L58,300" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="17" font-style="italic" fill="#1b1b1b">
+    <text x="92" y="204">A</text>
+    <text x="94" y="318">B</text>
+    <text x="205" y="318">C</text>
+    <text x="205" y="205">D</text>
+    <text x="294" y="318">E</text>
+    <text x="38" y="14">F</text>
+    <text x="24" y="318">G</text>
+  </g>
+  <g font-family="'Songti SC',serif" font-size="14" fill="#555">
+    <text x="210" y="400">图2</text>
+  </g>
+</svg>

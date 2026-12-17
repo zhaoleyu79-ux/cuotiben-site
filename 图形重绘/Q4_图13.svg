@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360">
+  <rect width="520" height="360" fill="#fff"/>
+  <g stroke="#1b1b1b" stroke-width="1.7" fill="none">
+    <!-- 三角形 ABC：A(200,50) B(60,300) C(440,300) -->
+    <polygon points="200,50 60,300 440,300"/>
+    <!-- 中线 AD：D(250,300) -->
+    <line x1="200" y1="50" x2="250" y2="300"/>
+    <!-- CF 延长交 AB 于 E -->
+    <line x1="440" y1="300" x2="187" y2="73"/>
+  </g>
+  <circle cx="208" cy="92" r="2.8" fill="#1b1b1b"/>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="17" font-style="italic" fill="#1b1b1b">
+    <text x="190" y="42">A</text>
+    <text x="42" y="318">B</text>
+    <text x="446" y="318">C</text>
+    <text x="245" y="320">D</text>
+    <text x="172" y="66">E</text>
+    <text x="196" y="90">F</text>
+  </g>
+</svg>

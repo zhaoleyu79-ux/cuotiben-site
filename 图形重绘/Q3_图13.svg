@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1b1b1b"/></marker>
+  </defs>
+  <rect width="520" height="520" fill="#fff"/>
+  <g stroke="#1b1b1b" stroke-width="1.3">
+    <line x1="20" y1="260" x2="500" y2="260" marker-end="url(#ar)"/>
+    <line x1="260" y1="500" x2="260" y2="20" marker-end="url(#ar)"/>
+  </g>
+  <!-- y = 2/x -->
+  <g fill="none" stroke="#1b1b1b" stroke-width="1.6">
+    <polyline points="285,60 297,127 310,160 335,193 360,210 385,220 410,227 460,235 510,240"/>
+    <polyline points="235,460 223,393 210,360 185,327 160,310 135,300 110,293 60,285 10,280"/>
+  </g>
+  <!-- y = -4/x -->
+  <g fill="none" stroke="#1b1b1b" stroke-width="1.6">
+    <polyline points="210,60 185,127 160,160 135,180 110,193 60,210 10,220"/>
+    <polyline points="310,460 335,393 360,360 385,340 410,327 460,310 510,300"/>
+  </g>
+  <!-- 四边形 ABCD -->
+  <polygon points="360,210 160,160 160,310 360,360" fill="none" stroke="#1b1b1b" stroke-width="1.6"/>
+  <!-- 对角线 -->
+  <g stroke="#1b1b1b" stroke-width="1.1">
+    <line x1="360" y1="210" x2="160" y2="310"/>
+    <line x1="160" y1="160" x2="360" y2="360"/>
+  </g>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="17" font-style="italic" fill="#1b1b1b">
+    <text x="368" y="205">A</text>
+    <text x="140" y="154">B</text>
+    <text x="140" y="326">C</text>
+    <text x="368" y="374">D</text>
+    <text x="270" y="280">O</text>
+    <text x="502" y="282">x</text>
+    <text x="270" y="26">y</text>
+  </g>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="15" fill="#333">
+    <text x="404" y="188">y=2/x</text>
+    <text x="96" y="140">y=k/x</text>
+  </g>
+</svg>

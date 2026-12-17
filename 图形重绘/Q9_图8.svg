@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380">
+  <rect width="560" height="380" fill="#fff"/>
+  <g stroke="#1b1b1b" stroke-width="1.7" fill="none">
+    <!-- 矩形 ABCD：A(100,60) B(100,240) C(354,240) D(354,60) -->
+    <rect x="100" y="60" width="254" height="180"/>
+    <!-- E 为 AD 中点 -->
+    <!-- BE -->
+    <line x1="100" y1="240" x2="227" y2="60"/>
+    <!-- AC -->
+    <line x1="100" y1="60" x2="354" y2="240"/>
+    <!-- DF -->
+    <line x1="354" y1="60" x2="185" y2="120"/>
+  </g>
+  <circle cx="185" cy="120" r="2.8" fill="#1b1b1b"/>
+  <!-- 直角标记 F（FB 与 FC） -->
+  <path d="M178,130 L188,137 L195,127" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="17" font-style="italic" fill="#1b1b1b">
+    <text x="84" y="54">A</text>
+    <text x="84" y="260">B</text>
+    <text x="360" y="260">C</text>
+    <text x="360" y="54">D</text>
+    <text x="230" y="54">E</text>
+    <text x="170" y="114">F</text>
+  </g>
+</svg>

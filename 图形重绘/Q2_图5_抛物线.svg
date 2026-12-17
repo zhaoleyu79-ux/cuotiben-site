@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1b1b1b"/></marker>
+  </defs>
+  <rect width="520" height="360" fill="#fff"/>
+  <!-- 坐标轴 -->
+  <g stroke="#1b1b1b" stroke-width="1.4">
+    <line x1="40" y1="300" x2="500" y2="300" marker-end="url(#ar)"/>
+    <line x1="70" y1="340" x2="70" y2="30" marker-end="url(#ar)"/>
+  </g>
+  <!-- 抛物线 y=-(4/25)(x-3)^2+4, x∈[0,8] -->
+  <polyline fill="none" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"
+    points="70,172 95,150 120,132 145,118 170,108 195,102 220,100 245,102 270,108 295,118 320,132 345,150 370,172 395,198 420,228 445,262 470,300"/>
+  <!-- 顶点虚线 -->
+  <line x1="220" y1="100" x2="220" y2="300" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- H 点 -->
+  <circle cx="70" cy="172" r="3" fill="#1b1b1b"/>
+  <g font-family="'Times New Roman','Songti SC',serif" font-size="16" fill="#1b1b1b">
+    <text x="50" y="320" font-style="italic">O</text>
+    <text x="76" y="168" font-style="italic">H</text>
+    <text x="56" y="96">4</text>
+    <text x="212" y="320">3</text>
+    <text x="462" y="320">8</text>
+    <text x="486" y="322" font-style="italic">x</text>
+    <text x="76" y="38" font-style="italic">y</text>
+  </g>
+</svg>
